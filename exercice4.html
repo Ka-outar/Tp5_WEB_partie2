@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculatrice Scientifique</title>
+    <style>
+        body {
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .calculator {
+            background-color: #333;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            width: 400px;
+        }
+
+        #display {
+            background-color: #555;
+            color: #00ff00;
+            font-size: 24px;
+            padding: 20px;
+            text-align: right;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            min-height: 40px;
+            word-wrap: break-word;
+            word-break: break-all;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #666;
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #777;
+        }
+
+        button:active {
+            background-color: #555;
+        }
+
+        .operator {
+            background-color: #ff9500;
+        }
+
+        .operator:hover {
+            background-color: #ffb143;
+        }
+
+        .equals {
+            background-color: #00cc00;
+            grid-column: span 2;
+        }
+
+        .equals:hover {
+            background-color: #00ff00;
+        }
+
+        .clear {
+            background-color: #cc0000;
+            grid-column: span 2;
+        }
+
+        .clear:hover {
+            background-color: #ff3333;
+        }
+
+        .scientific {
+            background-color: #444;
+        }
+
+        .scientific:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div id="display">0</div>
+        
+        <div class="buttons">
+            <!-- Deuxième rangée -->
+            <button class="operator" onclick="appendChar('(')">(</button>
+            <button class="operator" onclick="appendChar(')')">)</button>
+            <button class="operator" onclick="appendChar('%')">%</button>
+            <button class="clear" onclick="clearDisplay()">CE</button>
+
+            <!-- Deuxième rangée scientifique -->
+            <button class="scientific" onclick="appendFunc('inv')">Inv</button>
+            <button class="scientific" onclick="appendFunc('sin')">sin</button>
+            <button class="scientific" onclick="appendFunc('ln')">ln</button>
+            <button class="operator" onclick="appendChar('/')">÷</button>
+
+            <!-- Troisième rangée -->
+            <button class="scientific" onclick="appendFunc('pi')">π</button>
+            <button class="scientific" onclick="appendFunc('cos')">cos</button>
+            <button class="scientific" onclick="appendFunc('log')">log</button>
+            <button class="operator" onclick="appendChar('*')">×</button>
+
+            <!-- Quatrième rangée -->
+            <button class="scientific" onclick="appendFunc('e')">e</button>
+            <button class="scientific" onclick="appendFunc('tan')">tan</button>
+            <button class="scientific" onclick="appendFunc('sqrt')">√</button>
+            <button class="operator" onclick="appendChar('-')">-</button>
+
+            <!-- Cinquième rangée -->
+            <button class="scientific" onclick="appendFunc('exp')">EXP</button>
+            <button class="scientific" onclick="appendFunc('pow2')">x²</button>
+            <button class="scientific" onclick="appendFunc('pow')">x^</button>
+            <button onclick="appendChar('.')">.</button>
+
+            <!-- Sixième rangée -->
+            <button onclick="appendChar('7')">7</button>
+            <button onclick="appendChar('8')">8</button>
+            <button onclick="appendChar('9')">9</button>
+            <button class="operator" onclick="appendChar('+')">+</button>
+
+            <!-- Septième rangée -->
+            <button onclick="appendChar('4')">4</button>
+            <button onclick="appendChar('5')">5</button>
+            <button onclick="appendChar('6')">6</button>
+            <button class="operator" onclick="appendChar('*')">×</button>
+
+            <!-- Huitième rangée -->
+            <button onclick="appendChar('1')">1</button>
+            <button onclick="appendChar('2')">2</button>
+            <button onclick="appendChar('3')">3</button>
+            <button class="operator" onclick="appendChar('-')">-</button>
+
+            <!-- Neuvième rangée -->
+            <button onclick="appendChar('0')">0</button>
+            <button onclick="appendChar('.')">.</button>
+            <button class="equals" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        var display = document.getElementById("display");
+        var expression = "";
+        var lastWasOperator = false;
+        var inverse = false;
+
+        function appendChar(char) {
+            if (expression === "0" && char !== ".") {
+                expression = char;
+            } else {
+                expression += char;
+            }
+            updateDisplay();
+            lastWasOperator = false;
+        }
+
+        function appendFunc(func) {
+            if (func === "sin") {
+                expression += "sin(";
+            } else if (func === "cos") {
+                expression += "cos(";
+            } else if (func === "tan") {
+                expression += "tan(";
+            } else if (func === "sqrt") {
+                expression += "sqrt(";
+            } else if (func === "log") {
+                expression += "log(";
+            } else if (func === "ln") {
+                expression += "ln(";
+            } else if (func === "pi") {
+                expression += "3.14159265359";
+            } else if (func === "e") {
+                expression += "2.71828182846";
+            } else if (func === "exp") {
+                expression += "exp(";
+            } else if (func === "pow2") {
+                expression += "**2";
+            } else if (func === "pow") {
+                expression += "**";
+            } else if (func === "inv") {
+                inverse = !inverse;
+            }
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            expression = "";
+            updateDisplay();
+            inverse = false;
+        }
+
+        function updateDisplay() {
+            if (expression === "") {
+                display.innerHTML = "0";
+            } else {
+                display.innerHTML = expression;
+            }
+        }
+
+        function calculate() {
+            try {
+                var result = eval(expression.replace(/sin\(/g, "Math.sin(")
+                                              .replace(/cos\(/g, "Math.cos(")
+                                              .replace(/tan\(/g, "Math.tan(")
+                                              .replace(/sqrt\(/g, "Math.sqrt(")
+                                              .replace(/log\(/g, "Math.log10(")
+                                              .replace(/ln\(/g, "Math.log(")
+                                              .replace(/exp\(/g, "Math.exp(")
+                                              .replace(/\*\*/g, "**"));
+                expression = result.toString();
+                updateDisplay();
+            } catch (e) {
+                display.innerHTML = "Erreur";
+                expression = "";
+            }
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>

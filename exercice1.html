@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercice 1 - Permutation</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+        }
+        input {
+            width: 200px;
+            padding: 5px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Permutation</h1>
+    
+    <input type="text" id="text1" placeholder="Entrez texte 1">
+    <br>
+    <input type="text" id="text2" placeholder="Entrez texte 2">
+    <br>
+    <button onclick="permute()">Permuter</button>
+
+    <script>
+        function permute() {
+            var temp;
+            var input1 = document.getElementById("text1");
+            var input2 = document.getElementById("text2");
+            
+            temp = input1.value;
+            input1.value = input2.value;
+            input2.value = temp;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculateur IMC</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+            max-width: 500px;
+        }
+        .container {
+            border: 1px solid #ccc;
+            padding: 30px;
+            border-radius: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #resultat {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .tableau {
+            margin-top: 30px;
+            font-size: 12px;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .tableau td {
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+        .label {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculateur d'IMC</h1>
+        
+        <label>Poids (kg):</label>
+        <input type="text" id="poids" placeholder="76">
+        
+        <label>Taille (m):</label>
+        <input type="text" id="taille" placeholder="1.45">
+        
+        <button onclick="calculerIMC()">Calculer</button>
+        
+        <div id="resultat"></div>
+
+        <h3>Interprétation (d'après l'OMS)</h3>
+        <table class="tableau">
+            <tr>
+                <td>Moins de 18.5</td>
+                <td>Insuffisance pondérale</td>
+            </tr>
+            <tr>
+                <td>18.5 à 25</td>
+                <td>Corpulence normale</td>
+            </tr>
+            <tr>
+                <td>25 à 30</td>
+                <td>Surpoids</td>
+            </tr>
+            <tr>
+                <td>30 à 35</td>
+                <td>Obésité modérée</td>
+            </tr>
+            <tr>
+                <td>35 à 40</td>
+                <td>Obésité sévère</td>
+            </tr>
+            <tr>
+                <td>Plus de 40</td>
+                <td>Obésité morbide ou massive</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        function calculerIMC() {
+            var poids = parseFloat(document.getElementById("poids").value);
+            var taille = parseFloat(document.getElementById("taille").value);
+            
+            if (isNaN(poids) || isNaN(taille) || poids <= 0 || taille <= 0) {
+                document.getElementById("resultat").innerHTML = "Veuillez entrer des valeurs valides";
+                return;
+            }
+            
+            var imc = poids / (taille * taille);
+            imc = imc.toFixed(2);
+            
+            var interpretation = "";
+            
+            if (imc < 18.5) {
+                interpretation = "Insuffisance pondérale";
+            } else if (imc < 25) {
+                interpretation = "Corpulence normale";
+            } else if (imc < 30) {
+                interpretation = "Surpoids";
+            } else if (imc < 35) {
+                interpretation = "Obésité modérée";
+            } else if (imc < 40) {
+                interpretation = "Obésité sévère";
+            } else {
+                interpretation = "Obésité morbide ou massive";
+            }
+            
+            document.getElementById("resultat").innerHTML = "Votre IMC est de " + imc + ". Vous êtes en état d'" + interpretation.toLowerCase() + ".";
+        }
+    </script>
+</body>
+</html>

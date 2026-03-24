@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculatrice Simple</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+        }
+        input {
+            width: 200px;
+            padding: 5px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Calculatrice Simple</h1>
+    
+    <input type="text" id="nombre1" placeholder="Nombre 1">
+    <br>
+    <input type="text" id="nombre2" placeholder="Nombre 2">
+    <br>
+    <button onclick="addition()">+</button>
+    <button onclick="soustraction()">-</button>
+    <button onclick="multiplication()">*</button>
+    <button onclick="division()">/</button>
+    <br>
+    <input type="text" id="resultat" placeholder="Résultat" readonly>
+
+    <script>
+        function addition() {
+            var n1 = parseFloat(document.getElementById("nombre1").value);
+            var n2 = parseFloat(document.getElementById("nombre2").value);
+            var res = n1 + n2;
+            document.getElementById("resultat").value = res;
+        }
+
+        function soustraction() {
+            var n1 = parseFloat(document.getElementById("nombre1").value);
+            var n2 = parseFloat(document.getElementById("nombre2").value);
+            var res = n1 - n2;
+            document.getElementById("resultat").value = res;
+        }
+
+        function multiplication() {
+            var n1 = parseFloat(document.getElementById("nombre1").value);
+            var n2 = parseFloat(document.getElementById("nombre2").value);
+            var res = n1 * n2;
+            document.getElementById("resultat").value = res;
+        }
+
+        function division() {
+            var n1 = parseFloat(document.getElementById("nombre1").value);
+            var n2 = parseFloat(document.getElementById("nombre2").value);
+            if (n2 == 0) {
+                document.getElementById("resultat").value = "Erreur: Division par 0";
+            } else {
+                var res = n1 / n2;
+                document.getElementById("resultat").value = res;
+            }
+        }
+    </script>
+</body>
+</html>
